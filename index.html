@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>تقييم الفصول</title>
+<style>
+:root{--primary:#0F6B57;--primary-dark:#0A4D3F;--primary-soft:#E8F5EF;--danger:#B54747;--danger-soft:#FBEDED;--amber:#B7791F;--amber-soft:#FDF6E7;--ink:#1F2937;--muted:#6B7280;--line:#E5E7EB;--bg:#F7F8FA;--white:#fff;--radius:20px;--shadow:0 10px 30px rgba(15,35,30,.06)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}input,select,textarea{outline:none}
+.hidden{display:none!important}
+a{color:inherit;text-decoration:none}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(160deg,#0F6B57 0%,#0A4D3F 45%,#F7F8FA 45.1%,#F7F8FA 100%)}
+.login-card{width:100%;max-width:420px;background:#fff;border-radius:26px;padding:28px 24px;box-shadow:0 25px 70px rgba(0,0,0,.18)}
+.logo-big{width:54px;height:54px;border-radius:17px;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:24px;margin-bottom:18px}
+.login-card h1{font-size:25px;margin:0 0 7px}.login-card p{color:var(--muted);font-size:13px;margin:0 0 22px;line-height:1.7}
+.field{margin-bottom:14px}.field label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;height:49px;border:1px solid var(--line);border-radius:13px;padding:0 14px;background:#FAFBFB;font-size:14px;color:var(--ink);transition:.2s}
+.field textarea{height:auto;min-height:140px;padding:14px;line-height:1.8;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#99CCBC;box-shadow:0 0 0 3px rgba(15,107,87,.08);background:#fff}
+.btn{background:var(--primary);color:#fff;border-radius:12px;padding:11px 17px;font-size:13.5px;font-weight:700;transition:.16s;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.btn:active{transform:scale(.98)}.btn.full{width:100%;height:50px}.btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.small{padding:8px 12px;font-size:12px;border-radius:10px}.btn.danger{background:var(--danger)}
+.btn.ghost{background:#F2F5F4;color:#465A54}
+.alert{display:none;background:var(--danger-soft);color:#A33A3A;border-radius:11px;padding:10px 12px;font-size:12px;line-height:1.6;margin-bottom:12px}
+/* Admin */
+.shell{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+.side{background:#fff;border-left:1px solid var(--line);padding:18px 14px;position:sticky;top:0;height:100vh}
+.side-brand{display:flex;align-items:center;gap:10px;font-weight:700;padding:4px 10px 22px}
+.side-brand .logo{width:38px;height:38px;border-radius:12px;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:18px}
+.side-title{font-size:10.5px;letter-spacing:.08em;color:#9CA3AF;margin:4px 10px 8px;font-weight:700}
+.nav-item{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;color:#4B5563;font-size:13.5px;font-weight:600;margin-bottom:4px;background:transparent;width:100%;text-align:right}
+.nav-item:hover{background:#F4F6F5}.nav-item.active{background:var(--primary-soft);color:var(--primary-dark)}
+.nav-ico{width:20px;text-align:center;font-size:16px}
+.main{padding:26px 30px 55px;max-width:1360px;width:100%;margin:0 auto}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.page-head h2{margin:0 0 5px;font-size:25px}.page-head p{margin:0;color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px 18px}
+.stat-label{font-size:12px;color:var(--muted);margin-bottom:8px}.stat-value{font-size:27px;font-weight:700;line-height:1}.stat-note{font-size:11px;color:var(--muted);margin-top:8px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:20px;box-shadow:var(--shadow)}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px;flex-wrap:wrap}
+.panel-head h3{font-size:17px;margin:0}.panel-head span{font-size:11.5px;color:var(--muted)}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:720px}
+th{text-align:right;font-size:11px;color:#8A919B;font-weight:600;padding:11px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:13px 12px;border-bottom:1px solid #F0F2F3;font-size:12.5px;vertical-align:middle}tr:last-child td{border-bottom:0}
+.teacher-cell{display:flex;align-items:center;gap:10px}.avatar{width:36px;height:36px;border-radius:12px;background:var(--primary-soft);color:var(--primary-dark);display:grid;place-items:center;font-weight:700;font-size:13px;flex:0 0 auto}
+.sub{font-size:11px;color:var(--muted);margin-top:2px}
+.link-pill{background:#F5F7F6;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:10.5px;direction:ltr;display:inline-block;color:#37544C;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.icon-btn{background:#F4F6F5;border-radius:9px;padding:7px 9px;font-size:11px;color:#44534E;font-weight:600}.icon-btn.wa{background:#E8F5EF;color:var(--primary-dark)}
+.badge{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:700}
+.badge.green{background:var(--primary-soft);color:var(--primary-dark)}.badge.red{background:var(--danger-soft);color:var(--danger)}.badge.gray{background:#F1F3F4;color:#6B7280}.badge.amber{background:var(--amber-soft);color:var(--amber)}
+.num{font-variant-numeric:tabular-nums;font-weight:700}.num.zero{color:#A3A9B1;font-weight:500}
+.count-link{background:transparent;padding:4px 2px;border-radius:7px;font:inherit;font-weight:700;font-variant-numeric:tabular-nums}.count-link:hover{background:#F2F5F4}.count-link.green{color:var(--primary)}.count-link.red{color:var(--danger)}.count-link.gray{color:#6B7280}
+/* Teacher */
+.teacher-stage{min-height:100vh;display:grid;place-items:center;padding:22px 14px;background:#EEF2F0}
+.phone{width:100%;max-width:410px;background:#fff;border-radius:42px;padding:10px;box-shadow:0 30px 80px rgba(12,40,34,.16);border:1px solid #E3E7E5}
+.phone-inner{border-radius:34px;overflow:hidden;background:var(--bg);min-height:720px;position:relative}
+.phone-notch{height:24px;display:flex;justify-content:center;align-items:flex-start;background:#fff}.phone-notch span{width:96px;height:7px;border-radius:999px;background:#DDE2E0;margin-top:8px}
+.teacher-head{background:linear-gradient(155deg,#0F6B57 0%,#0A4D3F 100%);color:#fff;padding:26px 22px 30px;border-radius:0 0 30px 30px;position:relative;overflow:hidden}
+.teacher-head:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.06);top:-90px;left:-40px}
+.eyebrow{font-size:11px;opacity:.72;margin-bottom:8px}.teacher-head h1{font-size:22px;margin:0 0 10px;font-weight:700}.date-line{font-size:13px;opacity:.88}
+.teacher-body{padding:20px 18px 30px}.section-label{font-size:12.5px;color:var(--muted);margin:0 4px 12px;font-weight:600}
+.class-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;transition:.18s}
+.class-card.accepted{background:var(--primary-soft);border-color:#B9DFD0}.class-card.rejected{background:var(--danger-soft);border-color:#F0C7C7}
+.class-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:14px}.class-name{font-weight:700;font-size:15.5px;margin:0 0 5px}.class-meta{font-size:12px;color:var(--muted)}
+.checkmark{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:#fff;font-size:12px;opacity:0;transform:scale(.7);transition:.2s}.checkmark.show{opacity:1;transform:scale(1)}.class-card.rejected .checkmark{background:var(--danger)}
+.choice-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice{border:1px solid var(--line);background:#fff;border-radius:13px;padding:13px 10px;font-weight:700;font-size:13.5px;color:var(--muted);transition:.18s}.choice:active{transform:scale(.98)}.choice.accept.active{background:var(--primary);border-color:var(--primary);color:#fff}.choice.reject.active{background:var(--danger);border-color:var(--danger);color:#fff}
+.done-card{background:var(--primary-soft);border:1px solid #C4E6D8;border-radius:18px;padding:18px;text-align:center;margin-top:4px}.done-card strong{display:block;color:var(--primary-dark);margin-bottom:4px}.done-card span{font-size:12.5px;color:var(--muted)}
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,20px);background:#172B26;color:#fff;padding:11px 20px;border-radius:999px;font-size:12.5px;opacity:0;pointer-events:none;transition:.25s;z-index:999;box-shadow:0 12px 30px rgba(0,0,0,.2)}.toast.show{opacity:1;transform:translate(-50%,0)}
+/* Teacher onboarding/setup */
+.ob-screen,.setup-screen{position:absolute;inset:0;z-index:20;background:linear-gradient(165deg,#0F6B57 0%,#0A4D3F 42%,#F7F8FA 42.1%,#F7F8FA 100%);overflow-y:auto;padding:30px 18px;border-radius:34px}
+.ob-card,.setup-card{background:#fff;border-radius:24px;padding:24px 20px;box-shadow:0 20px 50px rgba(0,0,0,.16);margin-top:70px}
+.ob-logo{width:48px;height:48px;border-radius:15px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;font-size:22px;margin-bottom:15px}
+.ob-card h2{margin:0 0 6px;font-size:21px}.ob-card p{margin:0 0 20px;color:var(--muted);font-size:12.5px;line-height:1.8}
+.step-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.step-dots{display:flex;gap:6px}.step-dot{height:7px;width:26px;border-radius:99px;background:#E6EBE9}.step-dot.active{background:var(--primary);width:36px}.step-label{font-size:10.5px;color:var(--muted)}
+.day-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:14px;scrollbar-width:none}.day-tabs::-webkit-scrollbar{display:none}
+.day-tab{border:1px solid var(--line);background:#fff;color:#6B7280;border-radius:999px;padding:8px 12px;font-size:11.5px;font-weight:700;white-space:nowrap}.day-tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.day-class{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:13px;padding:12px 13px;margin-bottom:8px;background:#fff;font-size:12.5px;font-weight:600;transition:.15s;width:100%}.day-class.selected{background:var(--primary-soft);border-color:#B9DFD0;color:var(--primary-dark)}
+.day-check{width:22px;height:22px;border-radius:50%;border:1.5px solid #D2D8D6;display:grid;place-items:center;font-size:10px;color:#fff}.day-class.selected .day-check{background:var(--primary);border-color:var(--primary)}
+.day-actions{display:flex;gap:7px;margin:12px 0 16px;flex-wrap:wrap}.mini-action{background:#F2F5F4;border-radius:9px;padding:8px 10px;font-size:11px;font-weight:600;color:#4D605A}
+.summary-box{background:#F7FAF8;border:1px solid #DDEAE4;border-radius:15px;padding:15px;margin-bottom:16px}.summary-row{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:7px 0;border-bottom:1px dashed #E3ECE7}.summary-row:last-child{border-bottom:0}
+.invalid{min-height:100vh;display:grid;place-items:center;padding:20px;text-align:center}.invalid-card{max-width:420px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px 24px;box-shadow:var(--shadow)}
+/* Modal */
+.modal{position:fixed;inset:0;z-index:300;background:rgba(12,30,25,.46);display:grid;place-items:center;padding:18px;backdrop-filter:blur(3px)}
+.modal-card{background:#fff;border-radius:22px;padding:22px;width:100%;max-width:440px;box-shadow:0 28px 70px rgba(0,0,0,.22)}.modal-card.wide{max-width:580px}.modal-card h3{margin:0 0 4px;font-size:19px}.modal-card .sub{margin:0 0 16px;color:var(--muted);font-size:12.5px;line-height:1.7}
+.modal-actions{display:flex;gap:9px;margin-top:18px}.modal-actions button{flex:1;height:46px;border-radius:12px;font-weight:700;font-size:13px}.modal-actions .save{background:var(--primary);color:#fff}.modal-actions .cancel{background:#F2F4F4;color:#4B5563}.modal-actions .danger{background:var(--danger);color:#fff}
+.log-list{max-height:55vh;overflow:auto;margin-top:14px;border-top:1px solid var(--line)}.log-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 2px;border-bottom:1px solid #F1F3F3}.log-item:last-child{border-bottom:0}.log-item b{font-size:12.5px}.log-item .sub{margin-top:3px}
+.empty{padding:40px 10px;text-align:center;color:var(--muted);font-size:13px}
+@media(max-width:980px){.shell{grid-template-columns:1fr}.side{position:fixed;bottom:0;top:auto;height:auto;width:100%;border:0;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:7px 6px;z-index:90;overflow-x:auto}.side-brand,.side-title{display:none}.nav-item{flex-direction:column;gap:4px;font-size:9.5px;padding:7px 9px;margin:0;min-width:58px;text-align:center}.nav-ico{font-size:17px}.main{padding:20px 16px 100px}.stats{grid-template-columns:1fr 1fr;gap:10px}}
+@media(max-width:640px){.phone{max-width:100%;border:0;box-shadow:none;padding:0;border-radius:0}.phone-inner{border-radius:0;min-height:100vh}.phone-notch{display:none}.teacher-stage{padding:0}.page-head h2{font-size:21px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" class="toast"></div>
+<div id="modal"></div>
+<script>
+const DB_KEY='school_eval_app_v1';
+const ADMIN_USER='admin', ADMIN_PASS='123456';
+const CLASSES=['الصف الأول A','الصف الأول B','الصف الثاني A','الصف الثاني B','الصف الثالث A','الصف الثالث B','الصف الرابع A','الصف الرابع B'];
+const WEEK=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس'];
+const ALL_DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+
+const seed={
+  teachers:[],
+  evaluations:{},
+  template:'السلام عليكم أستاذ {اسم_المعلم}.\nالرجاء تقييم الطلاب لهذا اليوم.\nرابط التقييم:\n{رابط_المعلم}',
+  createdAt:new Date().toISOString()
+};
+let memoryDB=null;
+function load(){
+  try{const raw=localStorage.getItem(DB_KEY); if(raw) return JSON.parse(raw);}catch(e){}
+  return JSON.parse(JSON.stringify(seed));
+}
+let db=load();
+function save(next){
+  db=next||db;
+  try{localStorage.setItem(DB_KEY,JSON.stringify(db));}catch(e){memoryDB=db;}
+}
+function uid(){return Math.random().toString(36).slice(2,10)}
+function token(){return Math.random().toString(36).slice(2,10)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function todayName(){const n=new Date().getDay();return ALL_DAYS[n]}
+function dateKey(d=new Date()){return d.toISOString().slice(0,10)}
+function longDate(d=new Date()){return d.toLocaleDateString('ar-SA',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(window._toast);window._toast=setTimeout(()=>el.classList.remove('show'),1800)}
+function showModal(html){document.getElementById('modal').innerHTML=`<div class="modal">${html}</div>`}
+function closeModal(){document.getElementById('modal').innerHTML=''}
+
+let isAdmin=false;try{isAdmin=sessionStorage.getItem('eval_admin')==='1';}catch(e){}
+let adminPage='home';
+function go(page){adminPage=page; renderAdmin();}
+function logout(){isAdmin=false;try{sessionStorage.removeItem('eval_admin');}catch(e){}render();}
+
+function render(){
+  const h=location.hash;
+  if(h.startsWith('#/t/')) renderTeacher(h.slice(4));
+  else renderAdmin();
+}
+window.addEventListener('hashchange',render);
+
+/* ============ ADMIN ============ */
+function renderAdmin(){
+  if(!isAdmin){renderLogin();return;}
+  const pages={home:adminHome,teachers:adminTeachers,results:adminResults,schedule:adminSchedule,settings:adminSettings};
+  const content=(pages[adminPage]||adminHome)();
+  document.getElementById('app').innerHTML=`
+  <div class="shell">
+    <aside class="side">
+      <div class="side-brand"><div class="logo">✓</div><div>تقييم الفصول<div style="font-size:10px;color:var(--muted);font-weight:500">لوحة الوكيل</div></div></div>
+      <div class="side-title">الإدارة</div>
+      ${nav('home','⌂','الرئيسية')}${nav('teachers','♙','المعلمون')}${nav('schedule','↥','الجدول')}${nav('results','◔','النتائج')}${nav('settings','⚙','الإعدادات')}
+      <button class="nav-item" onclick="logout()" style="margin-top:12px;color:#9A4A4A"><span class="nav-ico">↩</span> خروج</button>
+    </aside>
+    <main class="main">${content}</main>
+  </div>`;
+}
+function nav(key,ico,label){return `<button class="nav-item ${adminPage===key?'active':''}" onclick="go('${key}')"><span class="nav-ico">${ico}</span>${label}</button>`}
+function renderLogin(){
+  document.getElementById('app').innerHTML=`
+  <div class="login-wrap"><div class="login-card">
+    <div class="logo-big">✓</div><h1>لوحة الوكيل</h1><p>الدخول مخصص لوكيل المدرسة. رابط المعلم لا يُفتح من هنا، بل من الرابط الخاص المرسل له.</p>
+    <div id="loginErr" class="alert"></div>
+    <div class="field"><label>اسم المستخدم</label><input id="adUser" value="admin" autocomplete="username"></div>
+    <div class="field"><label>كلمة المرور</label><input id="adPass" type="password" value="123456" autocomplete="current-password"></div>
+    <button class="btn full" onclick="login()">دخول لوحة الوكيل</button>
+    <div style="text-align:center;font-size:10.5px;color:#9CA3AF;margin-top:14px">بيانات التجربة: admin / 123456</div>
+  </div></div>`;
+}
+function login(){
+  const u=document.getElementById('adUser').value.trim(), p=document.getElementById('adPass').value;
+  if(u===ADMIN_USER&&p===ADMIN_PASS){isAdmin=true;try{sessionStorage.setItem('eval_admin','1');}catch(e){}renderAdmin();}
+  else{const e=document.getElementById('loginErr');e.textContent='بيانات الدخول غير صحيحة.';e.style.display='block';}
+}
+function expectedCount(t){
+  if(!t.schedule) return 0;
+  let total=0;
+  for(const d of WEEK){ total += (t.schedule[d]||[]).length; }
+  return total;
+}
+function teacherStats(t){
+  const ev=db.evaluations[t.id]||{};
+  let a=0,r=0,total=0;
+  Object.values(ev).forEach(day=>Object.values(day).forEach(v=>{total++; if(v==='accepted')a++; else r++;}));
+  const missed=Math.max(0,expectedCount(t)-total);
+  return {accepted:a,rejected:r,missed,total};
+}
+function adminHome(){
+  const total=db.teachers.length;
+  const done=db.teachers.filter(t=>{const e=db.evaluations[t.id]?.[dateKey()]||{};return Object.keys(e).length>0}).length;
+  const stats=db.teachers.reduce((acc,t)=>{const s=teacherStats(t);acc.a+=s.accepted;acc.r+=s.rejected;acc.m+=s.missed;return acc},{a:0,r:0,m:0});
+  return `
+  <div class="page-head"><div><h2>لوحة الوكيل</h2><p>${longDate()} — نظرة سريعة على تقييمات اليوم</p></div></div>
+  <div class="stats">
+    <div class="stat"><div class="stat-label">المعلمون</div><div class="stat-value">${total}</div><div class="stat-note">إجمالي المعلمين المسجلين</div></div>
+    <div class="stat"><div class="stat-label">أكملوا اليوم</div><div class="stat-value" style="color:var(--primary)">${done}</div><div class="stat-note">من أصل ${total}</div></div>
+    <div class="stat"><div class="stat-label">لم يبدأوا</div><div class="stat-value" style="color:var(--amber)">${Math.max(0,total-done)}</div><div class="stat-note">بحاجة إلى إرسال الرابط</div></div>
+    <div class="stat"><div class="stat-label">فصول مرفوضة</div><div class="stat-value" style="color:var(--danger)">${stats.r}</div><div class="stat-note">إجمالي الرفض المسجل</div></div>
+  </div>
+  <div class="panel"><div class="panel-head"><h3>حالة المعلمين اليوم</h3><span>تحديث مباشر</span></div>
+    ${db.teachers.length?`<div class="table-wrap"><table><thead><tr><th>المعلم</th><th>الفصول</th><th>حالة اليوم</th><th>مقبول</th><th>مرفوض</th><th>لم يُقيّم</th></tr></thead><tbody>
+    ${db.teachers.map(t=>{const s=teacherStats(t);const e=db.evaluations[t.id]?.[dateKey()]||{};const doneNow=Object.keys(e).length>0;return `<tr><td><div class="teacher-cell"><div class="avatar">${esc((t.name||'؟').charAt(0))}</div><div><b>${esc(t.name||'بانتظار بيانات المعلم')}</b><div class="sub">${esc(t.email||'—')}</div></div></div></td><td>${(t.classCount||(t.schedule?Object.values(t.schedule).flat().length:0))} حصص</td><td><span class="badge ${doneNow?'green':'amber'}">${doneNow?'مكتمل':'لم يبدأ'}</span></td><td class="num" style="color:var(--primary)">${s.accepted}</td><td class="num" style="color:var(--danger)">${s.rejected}</td><td class="num zero">${s.missed}</td></tr>`}).join('')}
+    </tbody></table></div>`:'<div class="empty">لا يوجد معلمون بعد. ابدأ بإضافة معلم من صفحة المعلمين.</div>'}
+  </div>`;
+}
+function addTeacher(){
+  const t={id:uid(),token:token(),name:'',email:'',phone:'',schedule:null,createdAt:new Date().toISOString()};
+  db.teachers.push(t); save(); toast('تمت إضافة معلم وإنشاء رابط خاص'); renderAdmin();
+}
+function teacherLink(t){return location.href.split('#')[0]+'#/t/'+t.token}
+function adminTeachers(){
+  return `
+  <div class="page-head"><div><h2>المعلمون</h2><p>أضف معلمًا، أرسل رابطه، وتابع تقييماته</p></div><button class="btn small" onclick="addTeacher()">+ إضافة معلم</button></div>
+  <div class="panel"><div class="panel-head"><h3>قائمة المعلمين</h3><span>${db.teachers.length} معلم</span></div>
+    ${db.teachers.length?`<div class="table-wrap"><table><thead><tr><th>المعلم</th><th>البريد الإلكتروني</th><th>الرابط الخاص</th><th>رقم الجوال</th><th>واتساب</th><th>مقبول</th><th>مرفوض</th><th>لم يُقيّم</th><th>إجراءات</th></tr></thead><tbody>
+    ${db.teachers.map(t=>{const s=teacherStats(t);return `<tr>
+      <td><div class="teacher-cell"><div class="avatar">${esc((t.name||'؟').charAt(0))}</div><div><b style="${t.name?'':'color:#9AA1A9'}">${esc(t.name||'بانتظار بيانات المعلم')}</b><div class="sub">${t.schedule?'الجدول مكتمل':'لم يكمل الجدول'}</div></div></div></td>
+      <td>${esc(t.email||'—')}</td>
+      <td><a class="link-pill" href="${teacherLink(t)}" target="_blank" rel="noopener" title="فتح رابط المعلم">${esc(teacherLink(t).replace(/^https?:\/\//,''))}</a><div style="margin-top:5px;display:flex;gap:5px;flex-wrap:wrap"><button class="icon-btn" onclick="copyLink('${t.id}')">نسخ</button><button class="icon-btn" onclick="openTeacher('${t.id}')">فتح</button><button class="icon-btn" onclick="askReset('${t.id}')">إعادة تعيين</button></div></td>
+      <td style="direction:ltr;text-align:right">${esc(t.phone||'—')}</td>
+      <td><button class="icon-btn wa" onclick="waTeacher('${t.id}')">إرسال</button></td>
+      <td><button class="count-link green" onclick="showLog('${t.id}','accepted')">${s.accepted}</button></td>
+      <td><button class="count-link red" onclick="showLog('${t.id}','rejected')">${s.rejected}</button></td>
+      <td><button class="count-link gray" onclick="showLog('${t.id}','missed')">${s.missed}</button></td>
+      <td><div style="display:flex;gap:5px;flex-wrap:wrap"><button class="icon-btn" onclick="editTeacher('${t.id}')">تعديل</button><button class="icon-btn" style="color:var(--danger)" onclick="askDelete('${t.id}')">حذف</button></div></td>
+    </tr>`}).join('')}
+    </tbody></table></div>`:'<div class="empty">لا يوجد معلمون. اضغط «إضافة معلم» لإنشاء أول رابط.</div>'}
+  </div>`;
+}
+function copyLink(id){const t=db.teachers.find(x=>x.id===id);navigator.clipboard?.writeText(teacherLink(t));toast('تم نسخ رابط المعلم')}
+function openTeacher(id){const t=db.teachers.find(x=>x.id===id);window.open(teacherLink(t),'_blank');}
+function askReset(id){
+  const t=db.teachers.find(x=>x.id===id);
+  showModal(`<div class="modal-card"><h3>إعادة تعيين الرابط؟</h3><p class="sub">سيتم إيقاف الرابط القديم وإنشاء رابط جديد للمعلم «${esc(t.name||'بدون اسم')}». بياناته وتقييماته لن تتأثر.</p><div class="modal-actions"><button class="save" onclick="resetLink('${id}')">تأكيد وإنشاء رابط</button><button class="cancel" onclick="closeModal()">إلغاء</button></div></div>`);
+}
+function resetLink(id){const t=db.teachers.find(x=>x.id===id);t.token=token();save();closeModal();toast('تم إنشاء رابط جديد وإيقاف القديم');renderAdmin();}
+function askDelete(id){
+  const t=db.teachers.find(x=>x.id===id);
+  showModal(`<div class="modal-card"><h3>حذف المعلم؟</h3><p class="sub">سيتم حذف «${esc(t.name||'بدون اسم')}» وإلغاء رابطه وتقييماته نهائيًا. لا يمكن التراجع.</p><div class="modal-actions"><button class="danger" onclick="deleteTeacher('${id}')">تأكيد الحذف</button><button class="cancel" onclick="closeModal()">إلغاء</button></div></div>`);
+}
+function deleteTeacher(id){db.teachers=db.teachers.filter(t=>t.id!==id);delete db.evaluations[id];save();closeModal();toast('تم حذف المعلم');renderAdmin();}
+function editTeacher(id){
+  const t=db.teachers.find(x=>x.id===id);
+  showModal(`<div class="modal-card"><h3>تعديل بيانات المعلم</h3><p class="sub">عدّل الاسم أو البريد أو رقم الجوال.</p>
+  <div class="field"><label>اسم المعلم</label><input id="edName" value="${esc(t.name)}"></div>
+  <div class="field"><label>البريد الإلكتروني</label><input id="edEmail" value="${esc(t.email)}" dir="ltr" style="text-align:left"></div>
+  <div class="field"><label>رقم الجوال</label><input id="edPhone" value="${esc(t.phone)}" inputmode="numeric" maxlength="10"></div>
+  <div class="modal-actions"><button class="save" onclick="saveTeacherEdit('${id}')">حفظ</button><button class="cancel" onclick="closeModal()">إلغاء</button></div></div>`);
+}
+function saveTeacherEdit(id){
+  const t=db.teachers.find(x=>x.id===id);
+  t.name=document.getElementById('edName').value.trim();t.email=document.getElementById('edEmail').value.trim();t.phone=document.getElementById('edPhone').value.replace(/\D/g,'').slice(0,10);
+  save();closeModal();toast('تم حفظ بيانات المعلم');renderAdmin();
+}
+function waTeacher(id){
+  const t=db.teachers.find(x=>x.id===id);
+  if(!t.phone){toast('لا يوجد رقم جوال بعد');return;}
+  let msg=db.template.replaceAll('{اسم_المعلم}',t.name||'المعلم').replaceAll('{اليوم}',todayName()).replaceAll('{التاريخ}',longDate()).replaceAll('{رابط_المعلم}',teacherLink(t));
+  let ph=t.phone.replace(/\D/g,'');if(ph.startsWith('0'))ph='966'+ph.slice(1);if(ph.startsWith('5')&&ph.length===9)ph='966'+ph;
+  window.open('https://wa.me/'+ph+'?text='+encodeURIComponent(msg),'_blank');
+}
+function showLog(id,type){
+  const t=db.teachers.find(x=>x.id===id);if(!t)return;
+  const ev=db.evaluations[id]||{};const rows=[];
+  Object.keys(ev).sort().reverse().forEach(date=>{Object.keys(ev[date]).forEach(cls=>{if(ev[date][cls]===type)rows.push({date,cls,val:ev[date][cls]})})});
+  if(type==='missed'){
+    const expected=expectedCount(t); if(expected>0){const diff=Math.max(0,expected-rowsCountAll(t));for(let i=0;i<Math.min(diff,30);i++)rows.push({date:'—',cls:'حصة لم تُقيّم',val:'missed'})}
+  }
+  const label=type==='accepted'?'مقبول':type==='rejected'?'مرفوض':'لم يتم الاختيار';
+  const badge=type==='accepted'?'green':type==='rejected'?'red':'gray';
+  showModal(`<div class="modal-card wide"><h3>سجل ${label}</h3><p class="sub">${esc(t.name||'المعلم')} · ${rows.length} حالة</p><div class="log-list">${rows.length?rows.slice(0,60).map(r=>`<div class="log-item"><div><b>${esc(r.cls)}</b><div class="sub">${r.date!=='—'?new Date(r.date).toLocaleDateString('ar-SA',{weekday:'long',day:'numeric',month:'long'}):'—'}</div></div><span class="badge ${badge}">${label}</span></div>`).join(''):'<div class="empty">لا توجد حالات مسجلة.</div>'}</div><div class="modal-actions"><button class="cancel" onclick="closeModal()">إغلاق</button></div></div>`);
+}
+function rowsCountAll(t){const ev=db.evaluations[t.id]||{};let n=0;Object.values(ev).forEach(d=>n+=Object.keys(d).length);return n}
+function adminResults(){
+  const byClass={};
+  db.teachers.forEach(t=>{const ev=db.evaluations[t.id]||{};Object.values(ev).forEach(day=>Object.entries(day).forEach(([cls,v])=>{if(!byClass[cls])byClass[cls]={a:0,r:0};if(v==='accepted')byClass[cls].a++;else byClass[cls].r++;}))});
+  const totalA=Object.values(byClass).reduce((s,c)=>s+c.a,0),totalR=Object.values(byClass).reduce((s,c)=>s+c.r,0);
+  return `<div class="page-head"><div><h2>النتائج</h2><p>ملخص تقييمات الفصول المسجلة</p></div></div>
+  <div class="stats"><div class="stat"><div class="stat-label">إجمالي القبول</div><div class="stat-value" style="color:var(--primary)">${totalA}</div></div><div class="stat"><div class="stat-label">إجمالي الرفض</div><div class="stat-value" style="color:var(--danger)">${totalR}</div></div><div class="stat"><div class="stat-label">عدد الفصول</div><div class="stat-value">${Object.keys(byClass).length}</div></div><div class="stat"><div class="stat-label">نسبة القبول</div><div class="stat-value">${totalA+totalR?Math.round(totalA/(totalA+totalR)*100):0}%</div></div></div>
+  <div class="panel"><div class="panel-head"><h3>نتائج الفصول</h3><span>حسب التقييمات المسجلة</span></div>
+  ${Object.keys(byClass).length?`<div class="table-wrap"><table><thead><tr><th>الفصل</th><th>مقبول</th><th>مرفوض</th><th>نسبة القبول</th><th>الحالة</th></tr></thead><tbody>${Object.entries(byClass).map(([cls,v])=>{const pct=Math.round(v.a/(v.a+v.r)*100);return `<tr><td><b>${esc(cls)}</b></td><td class="num" style="color:var(--primary)">${v.a}</td><td class="num" style="color:var(--danger)">${v.r}</td><td>${pct}%</td><td><span class="badge ${pct>=70?'green':'red'}">${pct>=70?'مقبول':'مرفوض'}</span></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">لا توجد تقييمات بعد.</div>'}</div>`;
+}
+function adminSchedule(){
+  const rows=[];
+  db.teachers.forEach(t=>{if(t.schedule)WEEK.forEach(d=>(t.schedule[d]||[]).forEach(c=>rows.push({teacher:t.name||'بانتظار البيانات',day:d,cls:c}))) });
+  return `<div class="page-head"><div><h2>الجدول</h2><p>الجداول التي أدخلها المعلمون</p></div></div>
+  <div class="panel"><div class="panel-head"><h3>الحصص المسجلة</h3><span>${rows.length} حصة</span></div>
+  ${rows.length?`<div class="table-wrap"><table><thead><tr><th>المعلم</th><th>اليوم</th><th>الفصل</th><th>المادة</th></tr></thead><tbody>${rows.slice(0,100).map(r=>`<tr><td>${esc(r.teacher)}</td><td>${r.day}</td><td>${esc(r.cls)}</td><td>—</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">لم يكمل أي معلم جدوله بعد.</div>'}</div>`;
+}
+function adminSettings(){
+  return `<div class="page-head"><div><h2>الإعدادات</h2><p>قالب رسالة الواتساب</p></div></div>
+  <div class="panel"><div class="panel-head"><h3>رسالة المعلمين</h3><span>تُستبدل المتغيرات تلقائيًا</span></div>
+  <div class="field"><textarea id="tpl">${esc(db.template)}</textarea></div>
+  <div style="font-size:11px;color:var(--muted);line-height:2">المتغيرات: {اسم_المعلم} · {اليوم} · {التاريخ} · {رابط_المعلم}</div>
+  <button class="btn small" style="margin-top:12px" onclick="saveTemplate()">حفظ القالب</button></div>`;
+}
+function saveTemplate(){db.template=document.getElementById('tpl').value;save();toast('تم حفظ قالب الرسالة');}
+
+/* ============ TEACHER ============ */
+function renderTeacher(tok){
+  const t=db.teachers.find(x=>x.token===tok);
+  if(!t){document.getElementById('app').innerHTML=`<div class="invalid"><div class="invalid-card"><div class="logo-big" style="margin:0 auto 16px">!</div><h1 style="font-size:22px;margin:0 0 8px">الرابط غير صالح</h1><p style="color:var(--muted);font-size:13px;line-height:1.8">هذا الرابط غير موجود أو تم إعادة تعيينه. اطلب من الوكيل رابطًا جديدًا.</p></div></div>`;return;}
+  if(!t.name||!t.email||!t.phone){renderOnboarding(t);return;}
+  if(!t.schedule){renderScheduleSetup(t);return;}
+  renderEvaluation(t);
+}
+function phoneFrame(content){return `<div class="teacher-stage"><div class="phone"><div class="phone-inner"><div class="phone-notch"><span></span></div>${content}</div></div></div>`}
+function renderOnboarding(t){
+  document.getElementById('app').innerHTML=phoneFrame(`
+  <div class="ob-screen"><div class="ob-card"><div class="ob-logo">✓</div><h2>أهلًا بك</h2><p>أكمل بياناتك مرة واحدة، وستظهر للوكيل مباشرة.</p>
+  <div id="obErr" class="alert"></div>
+  <div class="field"><label>اسم المعلم</label><input id="obName" placeholder="الاسم الكامل" autocomplete="name"></div>
+  <div class="field"><label>البريد الإلكتروني الوزاري</label><input id="obEmail" type="email" placeholder="name@moe.gov.sa" dir="ltr" style="text-align:left"></div>
+  <div class="field"><label>رقم التواصل</label><input id="obPhone" inputmode="numeric" maxlength="10" placeholder="05xxxxxxxx" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)"></div>
+  <button class="btn full" onclick="saveOnboarding('${t.id}')">التالي</button></div></div>`);
+}
+function saveOnboarding(id){
+  const t=db.teachers.find(x=>x.id===id);const e=document.getElementById('obErr');
+  const name=document.getElementById('obName').value.trim(),email=document.getElementById('obEmail').value.trim(),phone=document.getElementById('obPhone').value.replace(/\D/g,'');
+  if(name.length<3){e.textContent='الرجاء إدخال اسم المعلم كاملًا.';e.style.display='block';return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){e.textContent='الرجاء إدخال بريد إلكتروني صحيح.';e.style.display='block';return}
+  if(!/^05[0-9]{8}$/.test(phone)){e.textContent='رقم الجوال يجب أن يكون 10 أرقام ويبدأ بـ 05.';e.style.display='block';return}
+  t.name=name;t.email=email;t.phone=phone;save();renderTeacher(t.token);
+}
+let setupDay=0,tempSchedule=null,setupTeacher=null;
+function renderScheduleSetup(t){
+  setupTeacher=t;setupDay=0;tempSchedule=JSON.parse(JSON.stringify(t.schedule||{}));WEEK.forEach(d=>{if(!tempSchedule[d])tempSchedule[d]=[]});
+  document.getElementById('app').innerHTML=phoneFrame(`
+  <div class="setup-screen"><div class="setup-card">
+    <div class="step-top"><div class="step-dots"><div class="step-dot active"></div><div class="step-dot ${'active'}"></div></div><span class="step-label">إعداد الجدول</span></div>
+    <h2>حدد حصصك اليومية</h2><p style="font-size:12.5px;color:var(--muted);line-height:1.8;margin:0 0 16px">اختر الفصول التي تدرّسها في كل يوم. لا نحتاج المادة، فقط الفصل.</p>
+    <div class="day-tabs" id="dayTabs"></div><div id="dayPickList"></div>
+    <div class="day-actions"><button class="mini-action" onclick="copyPrevDay()">نسخ من اليوم السابق</button><button class="mini-action" onclick="selectAllDay()">تحديد كل الفصول</button></div>
+    <button class="btn full" onclick="nextSetupDay()" id="nextDayBtn">التالي</button>
+    <div style="text-align:center;margin-top:10px"><button class="mini-action" onclick="finishSchedule()">حفظ ومتابعة</button></div>
+  </div></div>`);
+  renderSetupDays();
+}
+function renderSetupDays(){
+  document.getElementById('dayTabs').innerHTML=WEEK.map((d,i)=>`<button class="day-tab ${i===setupDay?'active':''}" onclick="setupDay=${i};renderSetupDays()">${d}</button>`).join('');
+  document.getElementById('dayPickList').innerHTML=CLASSES.map(c=>`<button class="day-class ${tempSchedule[WEEK[setupDay]].includes(c)?'selected':''}" onclick="toggleSetupClass('${c}')"><span>${c}</span><span class="day-check">✓</span></button>`).join('');
+  document.getElementById('nextDayBtn').textContent=setupDay===WEEK.length-1?'حفظ ومتابعة':'التالي: '+WEEK[setupDay+1];
+}
+function toggleSetupClass(c){const d=WEEK[setupDay];const i=tempSchedule[d].indexOf(c);if(i>=0)tempSchedule[d].splice(i,1);else tempSchedule[d].push(c);renderSetupDays()}
+function copyPrevDay(){if(setupDay===0){toast('هذا أول يوم');return}tempSchedule[WEEK[setupDay]]=[...tempSchedule[WEEK[setupDay-1]]];renderSetupDays()}
+function selectAllDay(){tempSchedule[WEEK[setupDay]]=[...CLASSES];renderSetupDays()}
+function nextSetupDay(){if(setupDay<WEEK.length-1){setupDay++;renderSetupDays()}else finishSchedule()}
+function finishSchedule(){
+  const total=Object.values(tempSchedule).reduce((s,a)=>s+a.length,0);
+  if(total===0){toast('اختر فصلًا واحدًا على الأقل');return}
+  setupTeacher.schedule=tempSchedule;save();renderTeacher(setupTeacher.token);
+}
+function renderEvaluation(t){
+  const day=todayName();const classes=(t.schedule[day]||[]);const ev=db.evaluations[t.id]?.[dateKey()]||{};
+  document.getElementById('app').innerHTML=phoneFrame(`
+  <header class="teacher-head"><div class="eyebrow">تقييم الفصول اليومي</div><h1>أهلًا أستاذ ${esc(t.name)}</h1><div class="date-line">${longDate()}</div></header>
+  <div class="teacher-body"><p class="section-label">الصفوف المخصصة لك اليوم</p>
+  <div id="classList">${classes.length?classes.map((c,i)=>`<div class="class-card ${ev[c]==='accepted'?'accepted':ev[c]==='rejected'?'rejected':''}" id="card${i}"><div class="class-top"><div><div class="class-name">${esc(c)}</div><div class="class-meta">تقييم اليوم</div></div><div class="checkmark ${ev[c]?'show':''}">✓</div></div><div class="choice-row"><button class="choice accept ${ev[c]==='accepted'?'active':''}" onclick="choose('${t.id}','${esc(c)}','accepted',${i})">مقبول</button><button class="choice reject ${ev[c]==='rejected'?'active':''}" onclick="choose('${t.id}','${esc(c)}','rejected',${i})">مرفوض</button></div></div>`).join(''):`<div class="done-card"><strong>لا توجد حصص اليوم</strong><span>${day==='الجمعة'||day==='السبت'?'عطلة نهاية الأسبوع':'لا توجد فصول مسندة لهذا اليوم.'}</span></div>`}</div>
+  ${classes.length&&Object.keys(ev).length>=classes.length?'<div class="done-card"><strong>تم إرسال تقييمك اليوم</strong><span>يمكنك تعديل الاختيار قبل نهاية اليوم.</span></div>':''}
+  </div>`);
+}
+function choose(id,cls,val,i){
+  if(!db.evaluations[id])db.evaluations[id]={};if(!db.evaluations[id][dateKey()])db.evaluations[id][dateKey()]={};
+  db.evaluations[id][dateKey()][cls]=val;save();
+  const card=document.getElementById('card'+i);card.classList.remove('accepted','rejected');card.classList.add(val==='accepted'?'accepted':'rejected');card.querySelectorAll('.choice').forEach(b=>b.classList.remove('active'));card.querySelector('.'+(val==='accepted'?'accept':'reject')).classList.add('active');card.querySelector('.checkmark').classList.add('show');toast(val==='accepted'?'تم تسجيل: مقبول':'تم تسجيل: مرفوض');
+}
+render();
+</script>
+</body>
+</html>
